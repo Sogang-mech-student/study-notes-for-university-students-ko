@@ -20,6 +20,7 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
    - 교재가 없는 과목: 슬라이드 밖 일반 지식은 초록 **보충** 칸에 넣는다.
 4. **필기나 슬라이드에 이상한 곳(오타, 틀린 내용, 앞뒤가 안 맞는 숫자)이 있으면 설명에는 고친 내용을 쓰고, 반드시 노란 필기 체크 칸에 `원래 표기 → 고친 표기`와 이유를 남긴다.** 조용히 고치지 않는다. 고친 곳은 결과물을 전달할 때 메시지에도 목록으로 다시 알린다.
    - 맞는지 틀린지 판단할 수 없는 곳은 고치지 않고 필기 체크 칸에 **확인 필요**라고 적는다. 이런 곳은 작업을 멈추지 말고 끝까지 만든 뒤, 전달 메시지 끝에 `의문삐빅`으로 한꺼번에 묻는다.
+   - **슬라이드가 교재와 다른 것은 오류가 아니다.** 숫자·용어·단계 이름·그림 표기가 교재와 달라도 설명에는 슬라이드 표기를 그대로 쓴다(시험은 슬라이드에서 나온다). 교재 쪽은 초록 교재 연결 칸에 "교재는 ○○예요. 시험은 슬라이드 표기로 쓰세요"처럼 함께 적는다. 필기에 적힌 교수님 설명이 교재와 다를 때도 같다. 고쳐 쓰는 것은 오타, 계산이 틀린 숫자, 슬라이드끼리 안 맞는 곳처럼 분명한 오류뿐이다.
 5. **HTML·CSS를 직접 쓰지 않는다.** 아래 「고정 코드」를 파일로 저장해서 그대로 실행한다. 색·글꼴·레이아웃·스크립트를 고치거나 "더 보기 좋게" 바꾸지 않는다. 내가 쓰는 것은 `notes.json`(요약 내용)뿐이다.
 
 ## 첫 메시지 (대화에서 이 스킬을 처음 쓸 때 항상)
@@ -27,7 +28,7 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
 처음 쓰는 사람도 이 스킬이 무엇을 하는지 알 수 있도록, 대화에서 이 스킬을 처음 쓸 때는 **항상 아래 메시지로 시작한다.** 이 메시지 앞에는 `의문삐빅`을 붙이지 않는다.
 
 ```
-📚 공부자료 만들기를 시작할게요! 필기한 수업 PDF를 올리고 아래 3가지를 알려 주세요
+📚 공부자료 만들기를 시작할게요! 필기한 수업 PDF를 올리고 아래 3가지를 알려 주세요 (4번은 있으면)
 
 이 스킬은 수업 슬라이드를 이렇게 정리해 드려요.
 - 왼쪽엔 필기가 담긴 원본 슬라이드, 오른쪽엔 쉬운 한국어 요약 (핵심 용어는 영어 같이 표기)
@@ -39,6 +40,7 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
    - 파일이 없으면 교재명·몇 판인지만 알려 주셔도 돼요. 교재가 없는 수업이면 "없음"
 2. 시험 유형 (단답·빈칸, 서술형, 객관식 등 / 문항 수도 알면 좋아요)
 3. 이번에 정리할 챕터·슬라이드 범위
+4. 작년 기출 주제나 교수님이 말씀하신 답안 규칙 (예: "주요 명사는 영어로")
 ```
 
 - 사용자가 이미 PDF나 일부 정보를 줬더라도 이 메시지로 시작한다. 그 뒤에 받은 것은 확인했다고 짧게 적고, 아직 빠진 것만 다시 물은 다음 작업을 시작한다. 다 받았다면 메시지 뒤에 바로 정리를 시작한다.
@@ -47,8 +49,9 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
 ## 자료 기준
 
 - 시험이 수업 슬라이드에서 나온다고 보고 **슬라이드와 학생 필기를 1차 기준**으로 삼는다.
-- 교재는 필기에서 빠진 부분을 채우거나 틀린 부분을 고칠 때만 쓴다. 교재로 고친 곳은 어디를 고쳤는지 표시한다.
+- 교재는 필기에서 빠진 부분을 채우거나 필기의 오타·잘못 이해한 곳을 바로잡을 때 쓴다. 교재로 고친 곳은 어디를 고쳤는지 표시한다. 슬라이드 내용이 교재와 다르면 슬라이드를 바꾸지 않고 교재 쪽을 함께 적는다(기본 원칙 4).
 - 교수님이 같은 슬라이드의 수정본을 낸 경우 최신본을 기준으로 하되, 어느 것이 최신인지 애매하면 `의문삐빅`으로 묻는다.
+- 수업본에 수정본의 일부 슬라이드만 끼워 넣어야 하면(예: "1028 버전 4번째 슬라이드만 1026 버전 4쪽 뒤에") `merge_pages.py`로 PDF 하나를 만든 뒤 그 PDF로 정리한다. 스크립트가 출력하는 '결과 쪽 ← 원본 쪽' 표를 보고 끼워 넣은 쪽에 `src`를 적는다. 사용자가 말하지 않은 슬라이드는 넣지 않는다(빠진 것 같으면 `의문삐빅`으로 묻는다).
 
 ### 교재 상황별 처리
 
@@ -65,21 +68,23 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
   - 교수님 강조(“시험”, 별표, 밑줄)는 제목에 표시하지 않고 **시험 포인트 칸**에 “필기에 ‘시험’ 표시”처럼 적는다.
 - 번호: 보통 `3-01`. 슬라이드가 100장 이상인 장이 하나라도 있으면 전체가 `#1-001` 형식(자동).
 - (선택) **장 안 묶음**: 한 장(덱)이 길고 Part가 나뉘어 있으면 `sections`로 묶는다(예: 도입 / Part A / Part B). 화면 맨 위에 묶음 바로가기, PDF 목차도 묶음별로 나뉜다.
-- (선택) **수업 진도 표시**: 필기에 “첫째시간”, “여기까지 언급함”, “외울 필요 없음” 같은 메모가 있으면 `tag`로 슬라이드 아래에 주황 표시를 단다.
+- (선택) **수업 진도 표시**: 필기에 “첫째시간”, “여기까지 언급함”, “외울 필요 없음”, “넘어감” 같은 메모가 있으면 `tag`로 슬라이드 아래에 주황 표시를 단다. 다른 슬라이드에는 진도 메모가 있는데 이 슬라이드만 없으면 “수업 표시 없음”, 예전 버전 슬라이드면 “구버전”이라고 단다.
 - (선택) **원본 쪽 표시**: 수정본 슬라이드를 끼워 넣어서 쪽 번호가 원본과 달라지면 `src`에 “수업본 p.5”, “10/28 수정본 p.4”처럼 적는다.
 
 ## 만드는 방법
 
 1. **환경 확인**: 코드를 실행할 수 있어야 한다. `python3`, Pillow, `pdftoppm` 또는 PyMuPDF, Playwright(Chromium), 한글 글꼴이 필요하다. 없으면 설치한다.
    ```
-   pip install pillow pymupdf playwright && playwright install chromium
+   pip install pillow pymupdf pypdf playwright && playwright install chromium
    fc-list :lang=ko   # 비어 있으면 한글 글꼴 설치: apt-get install -y fonts-noto-cjk
    ```
    설치가 안 되는 환경이면(인터넷 차단 등) 억지로 다른 방식으로 만들지 말고, 무엇이 없어서 못 만드는지 사용자에게 말한다.
 2. **고정 코드 저장**: 아래 「고정 코드」의 각 블록을 적힌 경로 그대로 `study-notes-kit/` 폴더에 저장한다(한 글자도 바꾸지 않는다).
 3. **슬라이드 렌더링**: 챕터마다
    `python3 study-notes-kit/scripts/render_slides.py 강의.pdf work/img/ch03`
+   (수정본 슬라이드를 끼워 넣어야 하면 먼저 `python3 study-notes-kit/scripts/merge_pages.py 수업본_합본.pdf 수업본.pdf:1-4 수정본.pdf:4 수업본.pdf:5-128`로 합친 뒤 그 PDF를 렌더링한다.)
 4. **슬라이드 읽기**: 이미지를 한 장씩 **직접 보고**(텍스트 추출만 믿지 말고 필기까지 확인) 요약한다. 필기가 안 읽히면 추측하지 말고 필기 체크 칸에 “확인 필요”로 남긴 뒤 계속한다(질문은 전달할 때 `의문삐빅`으로 한꺼번에).
+   - **숫자 검산**: 계산 예제, 공식에 숫자를 넣은 값, 그래프에서 읽은 비율·합계는 직접 다시 계산해 본다. 맞으면 전달 메시지에 '검산한 곳'으로 알리고, 안 맞으면 기본 원칙 4대로 처리한다.
 5. **notes.json 작성**: `work/notes.json`에 아래 「notes.json 형식」대로 요약을 쓴다. PDF의 **모든 쪽**을 넣는다.
 6. **빌드**:
    ```
@@ -88,10 +93,18 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
    ```
    build.py는 notes.json에 문제(빠진 쪽, 이미지 없음, 잘못된 칸 종류)가 있으면 ❌로 멈춘다. topdf.py가 ⚠️로 알려 준 "넘친 쪽"·"목차 잘림"도 notes.json을 고쳐서 다시 빌드한다.
 7. **확인**: PDF 몇 쪽(목차, 처음, 중간, 마지막)을 이미지로 렌더링해서 직접 본다. 이미지 누락, 글자 깨짐(□), 좌우 짝이 어긋난 곳이 없는지 본다.
-8. **전달**: 결과물과 함께 메시지에 ① 고친 곳 목록(`원래 → 고친 것`, 슬라이드 번호) ② 확인이 필요한 곳은 `의문삐빅` 질문 목록으로 적는다.
+8. **전달**: 결과물과 함께 메시지에 아래를 슬라이드 번호와 같이 적는다. 해당 내용이 없는 항목은 뺀다.
+   ① 시험 관련 필기(예: “기말고사 이런식으로 나옴”)와 기출 주제가 나온 슬라이드
+   ② 고친 곳 목록(`원래 → 고친 것`)
+   ③ 슬라이드 빈칸을 채운 곳과 내가 만든 예시
+   ④ 교재와 다른 곳(교재가 있을 때)
+   ⑤ 수업에서 넘어간 슬라이드(“넘어감”, “skip” 등)
+   ⑥ 검산한 곳과 결과
+   ⑦ 맨 끝에 확인이 필요한 곳을 `의문삐빅` 질문 목록으로
    - Claude에서 아티팩트(웹 페이지 게시)를 쓸 수 있으면: `index.html`과 `img/` 폴더 이미지를 함께 게시한다(이미지 경로 유지).
    - 아티팩트가 없는 환경(ChatGPT 등): `build.py work/notes.json --inline`으로 이미지가 들어간 HTML 한 파일을 만들어 PDF와 함께 파일로 준다.
    - PDF가 30MB를 넘으면 `render_slides.py ... --max-width 1200 --quality 70`으로 다시 렌더링한다. 확대해서 손글씨가 보이는지 확인한다.
+9. **답을 받은 뒤**: `의문삐빅` 질문에 답을 받으면 notes.json을 고친다. 고칠 필요가 없으면 해당 칸의 “확인 필요”를 “확인 완료: (답 내용)”으로 바꾼다. 다시 빌드해서 화면용 정리본을 새로 게시하고, 바뀐 장의 PDF만 다시 보낸다.
 
 ## notes.json 형식
 
@@ -138,19 +151,23 @@ description: "수업 슬라이드 PDF(필기 포함)로 시험대비 공부자�
 | `title` | 슬라이드 제목. 영어 제목이면 `영어 — 한국어 풀이` |
 | `tag` | (선택) 필기의 수업 진도 메모(“첫째시간”, “외울 필요 없음” 등) |
 | `src` | (선택) 원본 쪽 표시. 수정본을 끼워 넣어 쪽 번호가 달라질 때만 |
-| `body` | 쉬운 한국어 설명. 쓸 수 있는 태그는 `<p> <ul> <ol> <li> <b> <em>`뿐 |
+| `body` | 쉬운 한국어 설명. 쓸 수 있는 태그: `<p> <ul> <ol> <li> <b> <em> <br>`, 표 `<table> <tr> <th> <td>`, 첨자 `<sub> <sup>`. 이 밖의 태그(div, span, img, style 등)를 쓰면 build.py가 ❌로 멈춘다. `calls` 내용도 같다 |
 | `terms` | 핵심 용어 `[영어, 한국어 뜻]`. 슬라이드당 2~5개 |
 | `calls` | 강조 칸 `[종류, 내용]`. 종류는 `exam`(시험 포인트) `note`(필기 체크) `plus`(교재 연결/보충) 세 가지뿐 |
+| `footer` | (최상위, 선택) 화면용 정리본 맨 아래 한 줄. 예: "출처: 수업 슬라이드 Chapter3_s_2026" |
 
 ### 요약 작성 기준
 
 - 말투: “~예요/~해요” 체, 짧은 문장. 한 슬라이드 body는 2~6문장 또는 불릿 3~6개(PDF 한 쪽에 들어가야 함).
 - 영어 용어: `한국어(English)` 또는 `<b>English</b>: 한국어 풀이`.
+- 식과 표: 기호의 첨자는 `V<sub>TDC</sub>`, `B<sup>2</sup>`처럼 쓴다(`V_TDC`로 쓰지 않는다). 비교·분류·단계별 값은 `<table>`로 정리하고 첫 줄은 `<th>`로 쓴다. 표도 PDF 한 쪽에 들어가도록 짧게 쓴다.
 - 시험 유형별
   - 단답·빈칸: 정답이 될 단어를 `<b>`로. 목록·순서는 `<ol>`로.
   - 서술형: `exam` 칸에 시험에 그대로 쓸 수 있는 1~2문장 정의.
   - 객관식: 헷갈리는 짝(비슷한 용어, 반대 개념)을 `exam` 칸에 대비해서.
+- 기출·답안 규칙을 받았으면: 기출 주제가 나온 슬라이드의 `exam` 칸에 “작년 기출에 ‘○○’가 나왔어요”라고 적는다. 교수님 답안 규칙(예: 주요 명사는 영어로)은 `exam` 칸에 쓰는 정의 문장에도 지킨다.
 - 슬라이드 빈칸을 내가 채웠으면 반드시 `note` 칸에 “제가 채운 답이에요”라고 밝힌다.
+- 필기에 학생이 적은 질문(예: “reducer를 쓴다는 건 기어비가 하나라는 뜻?”)이 있으면 `note` 칸에 “필기 질문: … → 답”으로 답한다. 슬라이드 밖 지식으로 답했으면 그렇다고 밝힌다.
 - 필기·슬라이드의 오타나 틀린 내용은 설명에 고쳐 쓰고, `note` 칸에 ‘원래 표기 → 고친 표기’와 이유를 남긴다(기본 원칙 4).
 - 판단이 안 되는 곳은 `note` 칸에 “확인 필요”라고 쓰고 고치지 않는다.
 
@@ -253,6 +270,11 @@ article.slide{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
 .explain li::marker{color:var(--accent)}
 .explain b{font-weight:650}
 .explain em{font-style:normal;background:var(--accent-soft);padding:0 3px;border-radius:3px}
+.explain ul ul,.explain ol ol,.explain ul ol,.explain ol ul{margin:5px 0 0}
+.explain sub,.explain sup{line-height:0}
+.explain table{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 12px;display:block;overflow-x:auto}
+.explain th,.explain td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.explain th{background:var(--chip);font-weight:600}
 .terms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .terms:empty{display:none}
 .terms span{font-size:13px;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;line-height:1.5}
@@ -346,6 +368,11 @@ a{color:inherit;text-decoration:none}
 .explain li::marker{color:var(--accent)}
 .explain b{font-weight:700}
 .explain em{font-style:normal;background:var(--accent-soft);padding:0 .2em;border-radius:.2em}
+.explain ul ul,.explain ol ol,.explain ul ol,.explain ol ul{margin:.25em 0 0}
+.explain sub,.explain sup{line-height:0}
+.explain table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.86em;margin:0 0 .6em}
+.explain th,.explain td{border:1px solid var(--line);padding:.25em .45em;text-align:left;vertical-align:top}
+.explain th{background:var(--chip)}
 .terms{display:flex;flex-wrap:wrap;gap:.35em;margin:.2em 0 .7em}
 .terms:empty{display:none}
 .terms span{font-size:.86em;background:var(--chip);border:1px solid var(--line);border-radius:.35em;padding:.05em .5em}
@@ -372,6 +399,54 @@ a{color:inherit;text-decoration:none}
 .toc .tsec{font-weight:700;color:var(--ink);margin:1.2mm 0 .6mm;break-after:avoid}
 .toc .tsec:first-child{margin-top:0}
 .toc .tn{font-family:var(--fm);color:var(--accent);margin-right:2mm}
+```
+
+### study-notes-kit/scripts/merge_pages.py
+```python
+#!/usr/bin/env python3
+"""여러 PDF에서 쪽을 골라 순서대로 이어 붙인다(교수님 수정본 슬라이드를 수업본에 끼워 넣을 때).
+
+사용법:
+  python3 merge_pages.py 결과.pdf 수업본.pdf:1-4 수정본.pdf:4 수업본.pdf:5-128
+
+- 'a-b'는 a쪽부터 b쪽까지, 'n'은 한 쪽(1부터 셈).
+- 다 만든 뒤 결과의 쪽마다 원본 쪽과 글자가 같은지 확인하고, '결과 쪽 ← 원본 쪽' 표를 출력한다.
+  이 표를 보고 notes.json의 src(예: "10/28 수정본 p.4")를 적는다.
+- 필요: pip install pypdf
+"""
+import os, sys
+
+def parse(spec):
+    path, rng = spec.rsplit(":", 1)
+    a, _, b = rng.partition("-")
+    return path, int(a), int(b or a)
+
+def main():
+    if len(sys.argv) < 3: sys.exit(__doc__)
+    from pypdf import PdfReader, PdfWriter
+    out, specs = sys.argv[1], [parse(x) for x in sys.argv[2:]]
+    readers, w, mapping = {}, PdfWriter(), []
+    for path, a, b in specs:
+        r = readers.setdefault(path, PdfReader(path))
+        if not (1 <= a <= b <= len(r.pages)):
+            sys.exit(f"❌ {path}는 {len(r.pages)}쪽이에요. {a}-{b}쪽을 가져올 수 없어요.")
+        for i in range(a, b + 1):
+            w.add_page(r.pages[i - 1]); mapping.append((path, i))
+    w.write(out)
+    res, bad = PdfReader(out), []
+    for k, (path, i) in enumerate(mapping, 1):
+        if (res.pages[k - 1].extract_text() or "") != (readers[path].pages[i - 1].extract_text() or ""):
+            bad.append(k)
+    print(f"✅ {out} ({len(mapping)}쪽)")
+    for k, (path, i) in enumerate(mapping, 1):
+        if k == 1 or mapping[k - 2][0] != path or mapping[k - 2][1] != i - 1:
+            j = k
+            while j < len(mapping) and mapping[j][0] == path and mapping[j][1] == mapping[j - 1][1] + 1: j += 1
+            print(f"   결과 p.{k}–{j} ← {os.path.basename(path)} p.{i}–{mapping[j - 1][1]}" if j > k else f"   결과 p.{k} ← {os.path.basename(path)} p.{i}")
+    if bad: print("   ⚠️ 원본과 글자가 다른 쪽:", bad)
+
+if __name__ == "__main__":
+    main()
 ```
 
 ### study-notes-kit/scripts/render_slides.py
@@ -439,13 +514,14 @@ if __name__ == "__main__":
 - 출력은 notes.json과 같은 폴더에 생긴다. 이미지 경로(img_dir)는 notes.json 기준 상대 경로.
 - --inline: 이미지를 HTML 안에 넣어서 파일 하나로 만든다(아티팩트·호스팅이 없는 환경에서 HTML 하나만 넘길 때).
 - 디자인은 ../assets/screen.css, screen.js, print.css 에 고정돼 있다. 여기서 스타일을 바꾸지 말 것.
-- notes.json 형식은 SKILL.md의 「notes.json 형식」 참고.
+- notes.json 형식은 SKILL.md의 「notes.json 형식」 참고. 설명에 쓸 수 있는 태그는 ALLOWED에 있는 것뿐(표·첨자 포함).
 """
 import argparse, base64, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "assets")
 KINDS = ("exam", "note", "plus")
+ALLOWED = {"p", "ul", "ol", "li", "b", "em", "table", "tr", "th", "td", "sub", "sup", "br"}
 
 def esc(s): return html.escape(str(s), quote=True)
 def read(p): return open(p, encoding="utf-8").read()
@@ -481,6 +557,9 @@ def load(path):
             for c in s.get("calls", []):
                 if c[0] not in KINDS: problems.append(f"챕터 {cid} 슬라이드 {s.get('n')}: call 종류 '{c[0]}'는 exam/note/plus 중 하나여야 함")
             if "star" in s: problems.append(f"챕터 {cid} 슬라이드 {s.get('n')}: 'star'는 쓰지 않음. 강조는 exam 칸에")
+            texts = [s.get("body", "")] + [c[1] for c in s.get("calls", [])]
+            bad = sorted({t.lower() for x in texts for t in re.findall(r"</?([a-zA-Z][a-zA-Z0-9]*)", x)} - ALLOWED)
+            if bad: problems.append(f"챕터 {cid} 슬라이드 {s.get('n')}: 쓸 수 없는 태그 {bad} (쓸 수 있는 태그: {' '.join(sorted(ALLOWED))})")
         missing = [i for i in range(1, len(imgs) + 1) if i not in ns]
         if missing: problems.append(f"챕터 {cid}: 정리 안 된 쪽 {missing} (내용 없는 쪽도 넣을 것)")
         secs = ch.get("sections", [])

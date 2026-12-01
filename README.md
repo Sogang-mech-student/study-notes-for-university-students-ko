@@ -5,7 +5,8 @@
 - 왼쪽에는 필기가 담긴 원본 슬라이드, 오른쪽에는 쉬운 한국어 요약(핵심 용어는 영어 함께 표기)
 - 화면용 정리본(설명 가리기 복습 모드 포함) + 태블릿용 PDF(챕터마다 따로)
 - 시험 포인트 / 필기 체크 / 교재 연결 칸으로 내용의 출처를 나눠서 표시
-- 필기·슬라이드의 오타나 틀린 곳은 고친 다음, 원래 표기와 고친 이유를 함께 남겨요
+- 필기·슬라이드의 오타나 틀린 곳은 고친 다음, 원래 표기와 고친 이유를 함께 남겨요 (슬라이드가 교재와 다른 곳은 슬라이드 기준으로 두고 교재 쪽을 같이 적어요)
+- 계산 예제는 다시 계산해서 확인하고, 식의 첨자와 비교표도 그대로 살려요
 
 디자인과 빌드 코드가 `SKILL.md` 안에 고정돼 있어서 Claude가 아닌 다른 AI(ChatGPT 등)에서도 같은 모양의 결과물이 나와요.
 
@@ -16,14 +17,15 @@
    - 과목명과 교재 여부(교재 파일이 있으면 같이 올리기)
    - 시험 유형(단답·빈칸, 서술형, 객관식 등)
    - 정리할 챕터·슬라이드 범위
+   - (있으면) 작년 기출 주제나 교수님이 말씀하신 답안 규칙
 3. 화면용 정리본과 챕터별 PDF를 받아요.
 
 ## 필요한 환경
 
-코드를 실행할 수 있는 AI 환경이어야 해요. 필요한 것: Python 3, Pillow, PyMuPDF 또는 pdftoppm, Playwright(Chromium), 한글 글꼴(Noto Sans CJK KR 등).
+코드를 실행할 수 있는 AI 환경이어야 해요. 필요한 것: Python 3, Pillow, PyMuPDF 또는 pdftoppm, pypdf, Playwright(Chromium), 한글 글꼴(Noto Sans CJK KR 등).
 
 ```
-pip install pillow pymupdf playwright && playwright install chromium
+pip install pillow pymupdf pypdf playwright && playwright install chromium
 ```
 
 ## 제작자 · 라이선스
